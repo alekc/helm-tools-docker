@@ -2,14 +2,14 @@ FROM alpine:3.25
 
 RUN apk add --no-cache helm gnupg expect curl ca-certificates aws-cli
 
-ARG VALS_VERSION=0.53.0
+ARG VALS_VERSION=0.54.0
 ARG TARGETARCH
 
 # checksums.txt from https://github.com/helmfile/vals/releases/tag/v${VALS_VERSION}
 RUN set -eu; \
     case "${TARGETARCH}" in \
-      amd64) VALS_SHA256="933a2b14da018f8e3cc4752598371ffd9e6a39dfb026ad87d481fc0a2464c211" ;; \
-      arm64) VALS_SHA256="7bc05be99e028f86f5b323e4a9406fdd1762e2dd7791f5ec11b0e18443061f41" ;; \
+      amd64) VALS_SHA256="432922b1d72ede53d458e67ec6b60027f2845b5337606d8d2e27b7d8609c8c90" ;; \
+      arm64) VALS_SHA256="f8417d86d5550e6d4eed1d255e482c8c06662089c621d3d6cce6b1ba9d05f618" ;; \
       *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     curl -sSL -o /tmp/vals.tar.gz \
